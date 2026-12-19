@@ -1,0 +1,27 @@
+services:
+  - type: web
+    name: triveda-template-api
+    runtime: docker
+    healthCheckPath: /health/live
+    envVars:
+      - key: ASPNETCORE_ENVIRONMENT
+        value: Production
+      - key: ConnectionStrings__DefaultConnection
+        fromDatabase:
+          name: triveda-template-db
+          property: connectionString
+      - key: Keycloak__Authority
+        value: https://<your-keycloak-host>/realms/triveda-template
+      - key: Keycloak__Audience
+        value: triveda-template-api
+      - key: Keycloak__RequireHttpsMetadata
+        value: "true"
+      - key: Database__AutoMigrate
+        value: "true"
+      - key: Cors__AllowedOrigins__0
+        value: https://triveda-template.pages.dev
+
+databases:
+  - name: triveda-template-db
+    databaseName: triveda_template_db
+    plan: free

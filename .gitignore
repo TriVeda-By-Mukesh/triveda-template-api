@@ -1,0 +1,11 @@
+.env
+.env.local
+appsettings.Local.json
+bin/
+obj/
+*.user
+TestResults/
+.vs/
+.vscode/
+.idea/
+.DS_Store
